@@ -31,6 +31,31 @@
     </ul>
 
     <script>
+      const addButton = document.querySelector('button');
+      const listUL = document.querySelector('ul');
+      const inputBox = document.querySelector('#item');
+
+      function addItem(event) {
+        event.preventDefault();
+        const listItem = document.createElement("li");
+        listItem.textContent = inputBox.value;
+        inputBox.value = "";
+        const delButton = document.createElement("button");
+        delButton.textContent = "Del"
+        listUL.appendChild(listItem);
+        listItem.appendChild(delButton);
+        inputBox.focus();
+        delButton.addEventListener( "click", () => { 
+          listUL.removeChild(listItem); 
+          inputBox.focus();
+        } );
+
+      }
+        addButton.addEventListener( "click", addItem );
+
+
+
+      
 
     </script>
   </body>
